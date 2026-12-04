@@ -344,30 +344,6 @@ def executar_flickbot():
             enviar_card_aniversariante(membro)
             time.sleep(3)
 
-    if aniversariantes_amanha:
-        if not aniversariantes_hoje:
-            enviar_texto_simples(
-                "🐜 **Bom dia, formiguinhas!** Passando às 06h30 com o radar do **FlickBot** ligado!"
-            )
-            time.sleep(3)
-
-        nomes_amanha = ", ".join(
-            [f"**{m['nome']} ({m['apelido']})**" for m in aniversariantes_amanha]
-        )
-        enviar_texto_simples(
-            f"🚨 **ALERTA DE VÉSPERA DO FLICKBOT:** Amanhã ({str_amanha}) é dia de aniversário na equipe! "
-            f"Já preparem os parabéns (e o bolo na oficina) para: {nomes_amanha}! 🎈👀"
-        )
-        time.sleep(2)
-
-    if (aniversariantes_hoje or aniversariantes_amanha) and proximos_dias:
-        lista_prox = ", ".join(
-            [f"**{m['apelido']}** ({m['data']} - daqui a {d} dias)" for m, d in proximos_dias]
-        )
-        enviar_texto_simples(
-            f"📅 **Combo de Aniversários da Semana:** Fiquem ligados que logo na sequência também temos: {lista_prox}!"
-        )
-
 if __name__ == "__main__":
     # Para rodar o teste com todas as 66 fotos, acione a função de teste em vez da principal
     #testar_todas_as_fotos()
