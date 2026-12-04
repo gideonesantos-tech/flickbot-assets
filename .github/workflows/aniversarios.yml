@@ -1,9 +1,6 @@
 name: FlickBot Aniversarios 06h30
 
 on:
-  schedule:
-    # Roda todos os dias às 09:30 UTC (que equivale a 06:30 no horário de Brasília/SP)
-    - cron: '17 9 * * *'
   workflow_dispatch: # Mantém o botão manual para testes
 
 jobs:
